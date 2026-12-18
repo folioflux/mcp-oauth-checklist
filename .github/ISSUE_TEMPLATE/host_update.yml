@@ -1,0 +1,29 @@
+name: Host fact is out of date
+description: A host (ChatGPT, Claude, Codex, VS Code, Cursor or another) now behaves differently from the README.
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Hosts change their OAuth behaviour often. Thanks for helping keep the checklist accurate.
+  - type: input
+    id: host
+    attributes:
+      label: Host
+      placeholder: Claude Code
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed?
+      description: What the README says now, and what is true today.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the host's documentation. If the behaviour is not documented, describe how you observed it and when.
+    validations:
+      required: true

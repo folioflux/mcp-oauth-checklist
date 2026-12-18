@@ -1,0 +1,70 @@
+{
+  "name": "@folioflux/mcp-oauth-checklist",
+  "version": "0.1.0",
+  "description": "A practical checklist and a small CLI for connecting a remote MCP server with OAuth to ChatGPT, Claude, Codex, VS Code and Cursor: probes discovery metadata, PKCE, client registration and refresh token rotation.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "oauth",
+    "oauth2",
+    "pkce",
+    "authorization",
+    "checklist",
+    "chatgpt",
+    "claude"
+  ],
+  "homepage": "https://github.com/folioflux/mcp-oauth-checklist#readme",
+  "bugs": {
+    "url": "https://github.com/folioflux/mcp-oauth-checklist/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/folioflux/mcp-oauth-checklist.git"
+  },
+  "license": "MIT",
+  "author": "FolioFlux",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mcp-oauth-check": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "examples": "node examples/run-examples.mjs",
+    "check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.34.8",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

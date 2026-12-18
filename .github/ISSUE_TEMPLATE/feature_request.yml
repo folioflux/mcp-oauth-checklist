@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a new check or checklist item.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project is deliberately small and generic. Requests backed by the MCP specification, an RFC or a host's documentation are the most likely to be accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What went wrong in a real connection, or what would you like to verify?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed check or item
+      description: What should be checked, and what should a pass look like?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: The specification section, RFC or host documentation that requires it.
